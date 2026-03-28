@@ -5,29 +5,43 @@ import threading
 import time
 from playsound import playsound
 import os
-import sy
-# إنشاء مجلد التسجيل
+import sys
+
+# =======================
+# إنشاء مجلد التسجيلات
+# =======================
 if not os.path.exists("recordings"):
-    os.makedirs("recordings"
-# إعداد YO
+    os.makedirs("recordings")
+
+# =======================
+# إعداد YOLO
+# =======================
 net = cv2.dnn.readNet("yolov4-tiny.weights", "yolov4-tiny.cfg")
 with open("coco.names", "r") as f:
     classes = [line.strip() for line in f.readlines()]
-output_layers = net.getUnconnectedOutLayersNames(
-# إعداد الص
+output_layers = net.getUnconnectedOutLayersNames()
+
+# =======================
+# إعداد الصوت
+# =======================
 ALERT_COOLDOWN = 5
 last_alert_time = 0
 
 def alert_sound():
-    playsound("alert2.wav"
-# الواجهة الرئيس
+    playsound("alert2.wav")
+
+# =======================
+# الواجهة الرئيسية
+# =======================
 class SecurityGUI(QtWidgets.QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("نظام الحراسة الذكي")
         self.setGeometry(100, 100, 950, 600)
 
+        # =======================
         # تصميم Dashboard داكن
+        # =======================
         self.setStyleSheet("""
         QWidget {
             background-color: #121212;
@@ -59,7 +73,9 @@ class SecurityGUI(QtWidgets.QWidget):
         }
         """)
 
+        # =======================
         # العنوان
+        # =======================
         self.title_label = QtWidgets.QLabel(self)
         self.title_label.setGeometry(10, 0, 920, 60)
         self.title_label.setAlignment(QtCore.Qt.AlignCenter)
@@ -68,17 +84,23 @@ class SecurityGUI(QtWidgets.QWidget):
             "<p style='color:#aaa;'>كشف الحركة | كشف الأشخاص | تسجيل تلقائي</p>"
         )
 
+        # =======================
         # عرض الفيديو
+        # =======================
         self.video_label = QtWidgets.QLabel(self)
         self.video_label.setGeometry(10, 70, 640, 480)
         self.video_label.setStyleSheet("border:2px solid #1f8ef1;")
 
+        # =======================
         # زر التشغيل
+        # =======================
         self.start_btn = QtWidgets.QPushButton("تشغيل النظام", self)
         self.start_btn.setGeometry(670, 90, 250, 50)
         self.start_btn.clicked.connect(self.toggle_camera)
 
+        # =======================
         # Slider الحساسية
+        # =======================
         self.motion_label = QtWidgets.QLabel("حساسية الحركة:", self)
         self.motion_label.setGeometry(670, 150, 250, 25)
 
@@ -87,7 +109,9 @@ class SecurityGUI(QtWidgets.QWidget):
         self.motion_slider.setRange(1000, 10000)
         self.motion_slider.setValue(2000)
 
+        # =======================
         # Slider نسبة الكشف
+        # =======================
         self.ratio_label = QtWidgets.QLabel("نسبة الكشف:", self)
         self.ratio_label.setGeometry(670, 220, 250, 25)
 
@@ -96,7 +120,9 @@ class SecurityGUI(QtWidgets.QWidget):
         self.ratio_slider.setRange(1, 50)
         self.ratio_slider.setValue(2)
 
+        # =======================
         # صندوق الحالة
+        # =======================
         self.status_box = QtWidgets.QLabel("🟢 النظام آمن", self)
         self.status_box.setGeometry(670, 310, 250, 60)
         self.status_box.setAlignment(QtCore.Qt.AlignCenter)
@@ -106,23 +132,31 @@ class SecurityGUI(QtWidgets.QWidget):
         font-size:16px;
         """)
 
+        # =======================
         # زر فتح التسجيلات
+        # =======================
         self.open_recordings_btn = QtWidgets.QPushButton("📂 فتح التسجيلات", self)
         self.open_recordings_btn.setGeometry(670, 390, 250, 45)
         self.open_recordings_btn.clicked.connect(self.open_recordings)
 
+        # =======================
         # الكاميرا
+        # =======================
         self.cap = cv2.VideoCapture(0)
         self.WIDTH, self.HEIGHT = 640, 480
         self.cap.set(3, self.WIDTH)
         self.cap.set(4, self.HEIGHT)
 
+        # =======================
         # Video Writer
+        # =======================
         fourcc = cv2.VideoWriter_fourcc(*'XVID')
         filename = f"recordings/حادثة_{time.strftime('%Y-%m-%d_%H-%M-%S')}.avi"
         self.out = cv2.VideoWriter(filename, fourcc, 20.0, (self.WIDTH, self.HEIGHT))
 
+        # =======================
         # متغيرات
+        # =======================
         self.running = False
         ret, self.frame1 = self.cap.read()
         ret, self.frame2 = self.cap.read()
