@@ -3,6 +3,11 @@
 An Intelligent Security System leveraging Computer Vision and Deep Learning for motion detection, person recognition, and automated incident recording, with audible alerts when suspicious activity is detected. The system is designed to focus on capturing movement rather than periods of inactivity.
 
 ---
+## 🎥 Demo Video
+
+🛡️ **Smart Guardian System – AI Surveillance System**
+
+▶️ [Watch on YouTube](https://youtu.be/aT3ghSDqik0)
 
 ## Features
 - Detect abnormal motion and focus on capturing movements, ignoring long periods of inactivity.
